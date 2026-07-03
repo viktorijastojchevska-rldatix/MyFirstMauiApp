@@ -1,0 +1,157 @@
+﻿<ContentPage
+    x:Class="MyFirstMauiApp.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:MyFirstMauiApp.Models"
+    xmlns:viewModels="clr-namespace:MyFirstMauiApp.ViewModels"
+    Title="Skopje Explorer"
+    x:DataType="viewModels:PlacesViewModel"
+    BackgroundColor="#F5F5F5"
+    Shell.NavBarIsVisible="False">
+
+    <Grid Padding="20" RowDefinitions="Auto,Auto,Auto,*">
+
+        <!--  Header  -->
+        <VerticalStackLayout Grid.Row="0">
+            <Label
+                FontAttributes="Bold"
+                FontSize="22"
+                HorizontalTextAlignment="Center"
+                Text="Explore Skopje" />
+
+            <Label
+                Margin="0,0,0,22"
+                HorizontalTextAlignment="Center"
+                Text="Discover beautiful places in Skopje"
+                TextColor="Gray" />
+        </VerticalStackLayout>
+
+        <!--  Favorites  -->
+        <VerticalStackLayout Grid.Row="1" Margin="0,0,0,18">
+
+            <Label
+                Margin="0,0,0,10"
+                FontAttributes="Bold"
+                FontSize="18"
+                Text="Favorites" />
+
+            <Label
+                FontSize="13"
+                HorizontalTextAlignment="Center"
+                IsVisible="{Binding IsFavoritesEmpty}"
+                Text="No favorites yet."
+                TextColor="Gray" />
+
+            <CollectionView
+                HorizontalScrollBarVisibility="Never"
+                IsVisible="{Binding HasFavorites}"
+                ItemsLayout="HorizontalList"
+                ItemsSource="{Binding FavoritePlaces}"
+                MaximumHeightRequest="120">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Place">
+                        <Border
+                            Margin="0,0,12,0"
+                            Padding="8"
+                            BackgroundColor="White"
+                            Stroke="#E5E5E5"
+                            StrokeShape="RoundRectangle 16"
+                            StrokeThickness="1"
+                            WidthRequest="150">
+
+                            <Grid Padding="3,5,3,3" RowDefinitions="70,*">
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.OpenPlaceCommand}" CommandParameter="{Binding .}" />
+                                </Grid.GestureRecognizers>
+
+                                <Border
+                                    Grid.Row="0"
+                                    StrokeShape="RoundRectangle 12"
+                                    StrokeThickness="0">
+
+                                    <Image Aspect="AspectFill" Source="{Binding Image}" />
+                                </Border>
+
+                                <Label
+                                    Grid.Row="1"
+                                    Margin="0,6,0,0"
+                                    FontAttributes="Bold"
+                                    FontSize="13"
+                                    HorizontalTextAlignment="Center"
+                                    MaxLines="1"
+                                    Text="{Binding Name}" />
+
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+
+        <!--  All Places  -->
+        <Label
+            Grid.Row="2"
+            Margin="0,0,0,10"
+            FontAttributes="Bold"
+            FontSize="18"
+            Text="All Places" />
+
+        <CollectionView
+            Grid.Row="3"
+            ItemsSource="{Binding Places}"
+            VerticalScrollBarVisibility="Never">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Place">
+                    <Border
+                        Margin="0,0,0,12"
+                        Padding="10"
+                        BackgroundColor="White"
+                        Stroke="#E5E5E5"
+                        StrokeShape="RoundRectangle 16"
+                        StrokeThickness="1">
+
+                        <Grid ColumnDefinitions="100,*" ColumnSpacing="12">
+
+                            <Border
+                                Grid.Column="0"
+                                HeightRequest="90"
+                                StrokeShape="RoundRectangle 16"
+                                StrokeThickness="0"
+                                WidthRequest="100">
+
+                                <Image Aspect="AspectFill" Source="{Binding Image}" />
+                            </Border>
+
+                            <VerticalStackLayout Grid.Column="1">
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="16"
+                                    Text="{Binding Name}" />
+
+                                <Label
+                                    FontSize="13"
+                                    MaxLines="2"
+                                    Text="{Binding ShortInfo}"
+                                    TextColor="Gray" />
+
+                                <Button
+                                    BackgroundColor="Transparent"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.OpenPlaceCommand}"
+                                    CommandParameter="{Binding .}"
+                                    FontSize="14"
+                                    HorizontalOptions="End"
+                                    Text="Details"
+                                    TextColor="Blue" />
+                            </VerticalStackLayout>
+
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+    </Grid>
+</ContentPage>

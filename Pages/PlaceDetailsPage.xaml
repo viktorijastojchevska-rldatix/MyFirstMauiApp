@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MyFirstMauiApp.Pages.PlaceDetailsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewModels="clr-namespace:MyFirstMauiApp.ViewModels"
+    Title="{Binding SelectedPlace.Name}"
+    x:DataType="viewModels:PlaceDetailsViewModel">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Grid>
+                <Image
+                    Aspect="AspectFill"
+                    HeightRequest="300"
+                    Source="{Binding SelectedPlace.Image}" />
+
+                <ImageButton
+                    Margin="0,0,0,-25"
+                    BackgroundColor="White"
+                    BorderColor="Black"
+                    Command="{Binding ToggleFavoriteCommand}"
+                    CornerRadius="24"
+                    HeightRequest="50"
+                    HorizontalOptions="End"
+                    Source="{Binding SelectedPlace.FavoriteIcon}"
+                    VerticalOptions="End"
+                    WidthRequest="50" />
+            </Grid>
+
+            <Label
+                FontAttributes="Bold"
+                FontSize="28"
+                HorizontalTextAlignment="Center"
+                Text="{Binding SelectedPlace.Name}" />
+
+            <Label FontSize="16" Text="{Binding SelectedPlace.Description}" />
+
+            <HorizontalStackLayout Spacing="6">
+
+                <Image Source="google_maps.png" VerticalOptions="Center" />
+
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    Text="{Binding SelectedPlace.Address}"
+                    TextColor="Blue"
+                    TextDecorations="Underline">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding OpenMapCommand}" />
+                    </Label.GestureRecognizers>
+
+                </Label>
+
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
